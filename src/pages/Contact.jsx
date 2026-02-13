@@ -62,7 +62,7 @@ const ContactPage = () => {
   return (
     <section className="relative py-24 bg-[#0a0a0a] overflow-hidden" id="contact">
       {/* Background Decorative Circles */}
-      <div className="absolute inset-0 opacity-[0.03] pointer-events-none">
+      <div className="absolute inset-0 opacity-[0.5] pointer-events-none">
         <motion.div 
           className="absolute top-20 left-10 w-96 h-96 border-[40px] border-[#c9ab81] rounded-full"
           animate={{

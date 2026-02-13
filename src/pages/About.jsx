@@ -6,154 +6,6 @@ import {
   useTransform,
 } from "framer-motion";
 
-// Header Component (Same as main site)
-const Header = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-
-      if (currentScrollY > 50) {
-        setIsScrolled(true);
-        setIsVisible(currentScrollY < lastScrollY || currentScrollY < 100);
-      } else {
-        setIsScrolled(false);
-        setIsVisible(true);
-      }
-
-      setLastScrollY(currentScrollY);
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
-
-  return <div id="About-Us"></div>;
-};
-
-const Footer = () => {
-  return (
-    <footer
-      className="relative bg-cover bg-center"
-      style={{
-        backgroundImage:
-          "url(https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&q=80)",
-      }}
-    >
-      <div className="absolute inset-0 bg-black/90" />
-      <div className="relative z-10 py-20">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-3 gap-12 mb-12">
-            <div className="text-center lg:text-left">
-              <h3 className="text-3xl    text-[#c9ab81] mb-6">
-                Sri Anna Venkateshwara
-              </h3>
-              <address className="text-[#a5a5a5]   not-italic mb-4">
-                Restaurant St, Delicious City, London 9578, UK
-              </address>
-              <a
-                href="mailto:booking@Sri Anna Venkateshwara.com"
-                className="text-[#a5a5a5]   block mb-4 hover:text-[#c9ab81] transition-colors"
-              >
-                booking@Sri Anna Venkateshwara.com
-              </a>
-              <a
-                href="tel:+88123123456"
-                className="text-[#a5a5a5]   block mb-4 hover:text-[#c9ab81] transition-colors"
-              >
-                Booking Request : +88-123-123456
-              </a>
-              <p className="text-[#a5a5a5]   mb-8">
-                Open : 09:00 am - 01:00 pm
-              </p>
-
-              <div className="flex justify-center lg:justify-start gap-4 mb-8">
-                <div className="w-12 h-px bg-[#c9ab81]" />
-                <div className="w-12 h-px bg-[#c9ab81]" />
-                <div className="w-12 h-px bg-[#c9ab81]" />
-              </div>
-
-              <p className="text-xl    text-white mb-3">Get News & Offers</p>
-              <p className="text-[#a5a5a5]   text-sm mb-6">
-                Subscribe us & Get{" "}
-                <span className="text-[#c9ab81]">25% Off.</span>
-              </p>
-
-              <form className="flex gap-2">
-                <input
-                  type="email"
-                  placeholder="Your email"
-                  className="flex-1 bg-[#1a1a1a] border border-[#c9ab81]/20 px-4 py-3 text-white   text-sm focus:outline-none focus:border-[#c9ab81]"
-                />
-                <button className="px-6 py-3 bg-[#c9ab81] text-[#0c0c0c]   text-sm font-bold hover:bg-[#b89968] transition-colors">
-                  Subscribe
-                </button>
-              </form>
-            </div>
-
-            <div className="text-center">
-              <ul className="space-y-4">
-                {["Home", "Menus", "About Us", "Our Chefs", "Contact"].map(
-                  (item, index) => (
-                    <li key={index}>
-                      <a
-                        href="#"
-                        className="text-[#a5a5a5]   hover:text-[#c9ab81] transition-colors"
-                      >
-                        {item}
-                      </a>
-                    </li>
-                  ),
-                )}
-              </ul>
-            </div>
-
-            <div className="text-center">
-              <ul className="space-y-4">
-                {[
-                  "Facebook",
-                  "Instagram",
-                  "Twitter",
-                  "Youtube",
-                  "Google Map",
-                ].map((item, index) => (
-                  <li key={index}>
-                    <a
-                      href="#"
-                      className="text-[#a5a5a5]   hover:text-[#c9ab81] transition-colors"
-                    >
-                      {item}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="border-t border-[#c9ab81]/20 pt-8 text-center">
-            <p className="text-[#a5a5a5]   text-sm">
-              &copy; 2022 Sri Anna Venkateshwara. All Rights Reserved | Crafted
-              by{" "}
-              <a
-                href="https://github.com/codewithsadee"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#c9ab81] hover:underline"
-              >
-                codewithsadee
-              </a>
-            </p>
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
-};
-
 // Back to Top Button
 const BackToTop = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -178,8 +30,9 @@ const BackToTop = () => {
           initial={{ opacity: 0, scale: 0 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0 }}
+          whileHover={{ y: -5 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-50 w-14 h-14 bg-[#c9ab81] text-[#0c0c0c] rounded-full flex items-center justify-center hover:bg-[#b89968] transition-colors shadow-lg"
+          className="fixed bottom-8 right-8 z-50 w-14 h-14 bg-[#c9ab81] text-black rounded-full flex items-center justify-center hover:bg-[#d4bc91] transition-colors shadow-lg"
           aria-label="Back to top"
         >
           <svg
@@ -219,36 +72,7 @@ export default function AboutUsPage() {
   }, []);
 
   return (
-    <div className="bg-[#0c0c0c] min-h-screen">
-      <style jsx global>{`
-        @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Forum&display=swap");
-
-        * {
-          margin: 0;
-          padding: 0;
-          box-sizing: border-box;
-        }
-
-        html {
-          scroll-behavior: smooth;
-        }
-
-        body {
-          font-family: "DM Sans", sans-serif;
-          overflow-x: hidden;
-        }
-
-        . {
-          font-family: "Forum", cursive;
-        }
-
-        . {
-          font-family: "DM Sans", sans-serif;
-        }
-      `}</style>
-
-      <Header />
-
+    <div className="bg-[#0a0a0a] min-h-screen pt-20">
       {/* Hero Section */}
       <section className="relative h-screen overflow-hidden flex items-center justify-center">
         <motion.div
@@ -260,7 +84,36 @@ export default function AboutUsPage() {
             scale: "1.1",
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-[#0c0c0c]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-[#0a0a0a]" />
+
+        {/* Floating Background Circles */}
+        <div className="absolute inset-0 opacity-[0.05] pointer-events-none">
+          <motion.div 
+            className="absolute top-20 left-10 w-96 h-96 border-[40px] border-[#c9ab81] rounded-full"
+            animate={{
+              y: [0, -30, 0],
+              x: [0, 20, 0],
+            }}
+            transition={{
+              duration: 8,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          />
+          <motion.div 
+            className="absolute bottom-32 right-32 w-96 h-96 border-[40px] border-[#c9ab81] rounded-full"
+            animate={{
+              y: [0, -25, 0],
+              x: [0, 20, 0],
+            }}
+            transition={{
+              duration: 10,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 1.5,
+            }}
+          />
+        </div>
 
         <motion.div
           style={{ opacity }}
@@ -272,12 +125,18 @@ export default function AboutUsPage() {
             transition={{ delay: 0.2 }}
             className="mb-6"
           >
-            <div className="flex items-center justify-center gap-4 mb-6">
-              <div className="w-16 h-px bg-[#c9ab81]" />
-              <span className="text-[#c9ab81]   text-sm tracking-[0.3em] uppercase">
-                Since 2020
-              </span>
-              <div className="w-16 h-px bg-[#c9ab81]" />
+            <p className="text-[#c9ab81] text-xs tracking-[0.4em] uppercase mb-6 font-medium">
+              Since 2020
+            </p>
+
+            {/* Decorative divider */}
+            <div className="flex items-center justify-center gap-3 mb-10">
+              <div className="w-12 h-[1px] bg-[#c9ab81]"></div>
+              <div className="flex gap-2">
+                <div className="w-3 h-3 border border-[#c9ab81] rotate-45"></div>
+                <div className="w-3 h-3 border border-[#c9ab81] rotate-45"></div>
+              </div>
+              <div className="w-12 h-[1px] bg-[#c9ab81]"></div>
             </div>
           </motion.div>
 
@@ -285,7 +144,7 @@ export default function AboutUsPage() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="text-7xl md:text-9xl    text-white mb-8 leading-none"
+            className="font-['Forum'] text-7xl md:text-9xl text-white mb-8 leading-none"
           >
             Our Story
           </motion.h1>
@@ -294,9 +153,9 @@ export default function AboutUsPage() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
-            className="text-xl text-[#a5a5a5]   max-w-2xl mx-auto leading-relaxed"
+            className="text-xl text-[#9e9e9e] max-w-2xl mx-auto leading-relaxed"
           >
-            A legacy of culinary excellence spanning nearly three decades, where
+            A legacy of culinary excellence spanning nearly half a decade, where
             tradition meets innovation
           </motion.p>
         </motion.div>
@@ -314,7 +173,7 @@ export default function AboutUsPage() {
           className="absolute bottom-12 left-1/2 -translate-x-1/2 z-10"
         >
           <div className="flex flex-col items-center gap-2">
-            <span className="text-[#c9ab81]   text-xs tracking-widest uppercase">
+            <span className="text-[#c9ab81] text-xs tracking-widest uppercase">
               Scroll
             </span>
             <svg
@@ -335,8 +194,37 @@ export default function AboutUsPage() {
       </section>
 
       {/* Our Journey Section */}
-      <section className="py-32 bg-[#0c0c0c] relative overflow-hidden">
-        <div className="container mx-auto px-4">
+      <section className="relative py-32 bg-[#0a0a0a] overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-5">
+          <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#c9ab81" strokeWidth="0.5"/>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#grid)" />
+          </svg>
+        </div>
+
+        {/* Floating circles */}
+        <div className="absolute inset-0 opacity-[0.5] pointer-events-none">
+          <motion.div 
+            className="absolute top-40 left-32 w-64 h-64 border-[30px] border-[#c9ab81] rounded-full"
+            animate={{
+              y: [0, 25, 0],
+              x: [0, -15, 0],
+            }}
+            transition={{
+              duration: 6,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 0.5,
+            }}
+          />
+        </div>
+
+        <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-6xl mx-auto">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -344,10 +232,21 @@ export default function AboutUsPage() {
               viewport={{ once: true }}
               className="text-center mb-20"
             >
-              <p className="text-[#c9ab81]   text-sm tracking-[0.3em] uppercase mb-4">
+              <p className="text-[#c9ab81] text-xs tracking-[0.4em] uppercase mb-6 font-medium">
                 The Beginning
               </p>
-              <h2 className="text-5xl md:text-7xl    text-white mb-8">
+
+              {/* Decorative divider */}
+              <div className="flex items-center justify-center gap-3 mb-10">
+                <div className="w-12 h-[1px] bg-[#c9ab81]"></div>
+                <div className="flex gap-2">
+                  <div className="w-3 h-3 border border-[#c9ab81] rotate-45"></div>
+                  <div className="w-3 h-3 border border-[#c9ab81] rotate-45"></div>
+                </div>
+                <div className="w-12 h-[1px] bg-[#c9ab81]"></div>
+              </div>
+
+              <h2 className="font-['Forum'] text-5xl md:text-7xl text-white mb-8">
                 Where It All Began
               </h2>
             </motion.div>
@@ -363,9 +262,11 @@ export default function AboutUsPage() {
                   <img
                     src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=800&q=80"
                     alt="Restaurant history"
-                    className="w-full h-[500px] object-cover shadow-2xl"
+                    className="w-full h-[500px] object-cover"
                   />
-                  <div className="absolute -bottom-6 -right-6 w-full h-full border-2 border-[#c9ab81] -z-10" />
+                  {/* Corner decorations */}
+                  <div className="absolute top-4 left-4 w-12 h-12 border-l-2 border-t-2 border-[#c9ab81]" />
+                  <div className="absolute bottom-4 right-4 w-12 h-12 border-r-2 border-b-2 border-[#c9ab81]" />
                 </div>
               </motion.div>
 
@@ -373,17 +274,17 @@ export default function AboutUsPage() {
                 initial={{ opacity: 0, x: 50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="space-y-6"
+                className="space-y-8"
               >
-                <div className="flex items-start gap-4">
-                  <div className="text-6xl    text-[#c9ab81] leading-none">
+                <div className="flex items-start gap-6">
+                  <div className="font-['Forum'] text-6xl text-[#c9ab81] leading-none flex-shrink-0">
                     2020
                   </div>
                   <div>
-                    <h3 className="text-2xl    text-white mb-3">
+                    <h3 className="font-['Forum'] text-2xl text-white mb-3">
                       A Humble Beginning, A Big Dream
                     </h3>
-                    <p className="text-[#a5a5a5]   leading-relaxed">
+                    <p className="text-[#9e9e9e] leading-relaxed text-sm">
                       In 2020, our journey began with a simple vision — to
                       deliver fresh, hygienic, and flavorful food from our cloud
                       kitchen to every home. What started as a small setup with
@@ -393,17 +294,21 @@ export default function AboutUsPage() {
                   </div>
                 </div>
 
-                <div className="w-full h-px bg-[#c9ab81]/20" />
+                <div className="flex items-center gap-2">
+                  <div className="flex-1 h-px bg-[#c9ab81]/20"></div>
+                  <div className="w-2 h-2 border border-[#c9ab81] rotate-45"></div>
+                  <div className="flex-1 h-px bg-[#c9ab81]/20"></div>
+                </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="text-6xl    text-[#c9ab81] leading-none">
+                <div className="flex items-start gap-6">
+                  <div className="font-['Forum'] text-6xl text-[#c9ab81] leading-none flex-shrink-0">
                     2023
                   </div>
                   <div>
-                    <h3 className="text-2xl    text-white mb-3">
+                    <h3 className="font-['Forum'] text-2xl text-white mb-3">
                       Growing with Trust and Taste
                     </h3>
-                    <p className="text-[#a5a5a5]   leading-relaxed">
+                    <p className="text-[#9e9e9e] leading-relaxed text-sm">
                       By 2023, our dedication began to turn into recognition.
                       With growing customer support, we expanded our menu,
                       refined our cooking processes, and strengthened our
@@ -412,17 +317,21 @@ export default function AboutUsPage() {
                   </div>
                 </div>
 
-                <div className="w-full h-px bg-[#c9ab81]/20" />
+                <div className="flex items-center gap-2">
+                  <div className="flex-1 h-px bg-[#c9ab81]/20"></div>
+                  <div className="w-2 h-2 border border-[#c9ab81] rotate-45"></div>
+                  <div className="flex-1 h-px bg-[#c9ab81]/20"></div>
+                </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="text-6xl    text-[#c9ab81] leading-none">
+                <div className="flex items-start gap-6">
+                  <div className="font-['Forum'] text-6xl text-[#c9ab81] leading-none flex-shrink-0">
                     2025
                   </div>
                   <div>
-                    <h3 className="text-2xl    text-white mb-3">
+                    <h3 className="font-['Forum'] text-2xl text-white mb-3">
                       From Passion to Perfection
                     </h3>
-                    <p className="text-[#a5a5a5]   leading-relaxed">
+                    <p className="text-[#9e9e9e] leading-relaxed text-sm">
                       In 2025, we proudly stand as a trusted name known for
                       hygienic preparation, authentic flavors, and reliable
                       service. What began as a small dream has transformed into
@@ -438,15 +347,20 @@ export default function AboutUsPage() {
       </section>
 
       {/* Philosophy Section */}
-      <section className="py-32 bg-[#161616] relative">
-        <div className="absolute inset-0 opacity-5">
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage:
-                "url(https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&q=80)",
-              backgroundSize: "cover",
-              backgroundPosition: "center",
+      <section className="relative py-32 bg-[#0a0a0a]">
+        {/* Floating circles */}
+        <div className="absolute inset-0 opacity-[0.5] pointer-events-none">
+          <motion.div 
+            className="absolute top-10 right-10 w-72 h-72 border-[32px] border-[#c9ab81] rounded-full"
+            animate={{
+              y: [0, 30, 0],
+              x: [0, -20, 0],
+            }}
+            transition={{
+              duration: 9,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 0.3,
             }}
           />
         </div>
@@ -458,10 +372,21 @@ export default function AboutUsPage() {
             viewport={{ once: true }}
             className="text-center mb-20"
           >
-            <p className="text-[#c9ab81]   text-sm tracking-[0.3em] uppercase mb-4">
+            <p className="text-[#c9ab81] text-xs tracking-[0.4em] uppercase mb-6 font-medium">
               Our Philosophy
             </p>
-            <h2 className="text-5xl md:text-7xl    text-white mb-8 max-w-4xl mx-auto">
+
+            {/* Decorative divider */}
+            <div className="flex items-center justify-center gap-3 mb-10">
+              <div className="w-12 h-[1px] bg-[#c9ab81]"></div>
+              <div className="flex gap-2">
+                <div className="w-3 h-3 border border-[#c9ab81] rotate-45"></div>
+                <div className="w-3 h-3 border border-[#c9ab81] rotate-45"></div>
+              </div>
+              <div className="w-12 h-[1px] bg-[#c9ab81]"></div>
+            </div>
+
+            <h2 className="font-['Forum'] text-5xl md:text-7xl text-white mb-8 max-w-4xl mx-auto">
               Crafted with Passion, Served with Heart
             </h2>
           </motion.div>
@@ -493,13 +418,18 @@ export default function AboutUsPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="text-center group"
+                whileHover={{ y: -10 }}
+                className="relative text-center group border-2 border-[#c9ab81]/20 p-8 hover:border-[#c9ab81] transition-all duration-300"
               >
-                <div className="text-7xl    text-[#c9ab81]/20 group-hover:text-[#c9ab81] transition-colors mb-6">
+                {/* Corner decorations */}
+                <div className="absolute top-4 left-4 w-8 h-8 border-l-2 border-t-2 border-[#c9ab81]/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute bottom-4 right-4 w-8 h-8 border-r-2 border-b-2 border-[#c9ab81]/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                
+                <div className="font-['Forum'] text-7xl text-[#c9ab81]/20 group-hover:text-[#c9ab81] transition-colors mb-6">
                   {item.number}
                 </div>
-                <h3 className="text-2xl    text-white mb-4">{item.title}</h3>
-                <p className="text-[#a5a5a5]   leading-relaxed">
+                <h3 className="font-['Forum'] text-2xl text-white mb-4">{item.title}</h3>
+                <p className="text-[#9e9e9e] leading-relaxed text-sm">
                   {item.description}
                 </p>
               </motion.div>
@@ -510,19 +440,23 @@ export default function AboutUsPage() {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="max-w-4xl mx-auto bg-[#0c0c0c]/50 border border-[#c9ab81]/20 p-12"
+            className="max-w-4xl mx-auto border-2 border-[#c9ab81]/20 p-12 relative group hover:border-[#c9ab81]/40 transition-all duration-300"
           >
+            {/* Corner decorations */}
+            {/* <div className="absolute top-4 left-4 w-12 h-12 border-l-2 border-t-2 border-[#c9ab81]" />
+            <div className="absolute bottom-4 right-4 w-12 h-12 border-r-2 border-b-2 border-[#c9ab81]" /> */}
+
             <blockquote className="text-center">
-              <p className="text-2xl md:text-3xl    text-white mb-6 italic leading-relaxed">
+              <p className="font-['Forum'] text-2xl md:text-3xl text-white mb-6 italic leading-relaxed">
                 "Food is not just sustenance. It's an expression of culture, a
                 bridge between people, and a canvas for creativity. At Sri Anna
                 Venkateshwara, we pour our hearts into every dish."
               </p>
               <footer className="flex items-center justify-center gap-4">
                 <div className="w-12 h-px bg-[#c9ab81]" />
-                <cite className="text-[#c9ab81]   not-italic tracking-wider">
+                {/* <cite className="text-[#c9ab81] not-italic tracking-wider text-sm">
                   Alessandro Rossi, Founder & Head Chef
-                </cite>
+                </cite> */}
                 <div className="w-12 h-px bg-[#c9ab81]" />
               </footer>
             </blockquote>
@@ -530,21 +464,47 @@ export default function AboutUsPage() {
         </div>
       </section>
 
-      {/* Team Section */}
-
       {/* Gallery Section */}
-      <section className="py-32 bg-[#161616]">
-        <div className="container mx-auto px-4">
+      <section className="py-32 bg-[#0a0a0a] relative overflow-hidden">
+        {/* Floating circles */}
+        <div className="absolute inset-0 opacity-[0.5] pointer-events-none">
+          <motion.div 
+            className="absolute bottom-20 left-20 w-80 h-80 border-[35px] border-[#c9ab81] rounded-full"
+            animate={{
+              y: [0, -20, 0],
+              x: [0, 15, 0],
+            }}
+            transition={{
+              duration: 7,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 1,
+            }}
+          />
+        </div>
+
+        <div className="container mx-auto px-4 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center mb-20"
           >
-            <p className="text-[#c9ab81]   text-sm tracking-[0.3em] uppercase mb-4">
+            <p className="text-[#c9ab81] text-xs tracking-[0.4em] uppercase mb-6 font-medium">
               Visual Journey
             </p>
-            <h2 className="text-5xl md:text-7xl    text-white">
+
+            {/* Decorative divider */}
+            <div className="flex items-center justify-center gap-3 mb-10">
+              <div className="w-12 h-[1px] bg-[#c9ab81]"></div>
+              <div className="flex gap-2">
+                <div className="w-3 h-3 border border-[#c9ab81] rotate-45"></div>
+                <div className="w-3 h-3 border border-[#c9ab81] rotate-45"></div>
+              </div>
+              <div className="w-12 h-[1px] bg-[#c9ab81]"></div>
+            </div>
+
+            <h2 className="font-['Forum'] text-5xl md:text-7xl text-white">
               Moments at Sri Anna Venkateshwara
             </h2>
           </motion.div>
@@ -566,7 +526,7 @@ export default function AboutUsPage() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.05 }}
-                className="relative overflow-hidden group cursor-pointer aspect-square"
+                className="relative overflow-hidden group cursor-pointer aspect-square border-2 border-transparent hover:border-[#c9ab81] transition-all duration-300"
               >
                 <img
                   src={image}
@@ -574,13 +534,16 @@ export default function AboutUsPage() {
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                
+                {/* Corner decorations on hover */}
+                <div className="absolute top-2 left-2 w-6 h-6 border-l-2 border-t-2 border-[#c9ab81] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute bottom-2 right-2 w-6 h-6 border-r-2 border-b-2 border-[#c9ab81] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* <Footer /> */}
       <BackToTop />
     </div>
   );
