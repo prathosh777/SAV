@@ -72,83 +72,42 @@ const MenuSection = () => {
 
   return (
     <section className="relative py-24 bg-[#0a0a0a] overflow-hidden" id="menu">
-      {/* Background Pattern - Large decorative circles */}
-      <div className="absolute inset-0 opacity-[.25] pointer-events-none">
-  <motion.div 
-    className="absolute top-20 left-10 w-96 h-96 border-[40px] border-[#c9ab81] rounded-full"
-    animate={{
-      y: [0, -30, 0],
-      x: [0, 20, 0],
-    }}
-    transition={{
-      duration: 8,
-      repeat: Infinity,
-      ease: "easeInOut",
-    }}
-  />
-  
-  <motion.div 
-    className="absolute top-40 left-32 w-64 h-64 border-[30px] border-[#c9ab81] rounded-full"
-    animate={{
-      y: [0, 25, 0],
-      x: [0, -15, 0],
-    }}
-    transition={{
-      duration: 6,
-      repeat: Infinity,
-      ease: "easeInOut",
-      delay: 0.5,
-    }}
-  />
-  
-  <motion.div 
-    className="absolute bottom-20 left-20 w-80 h-80 border-[35px] border-[#c9ab81] rounded-full"
-    animate={{
-      y: [0, -20, 0],
-      x: [0, 15, 0],
-    }}
-    transition={{
-      duration: 7,
-      repeat: Infinity,
-      ease: "easeInOut",
-      delay: 1,
-    }}
-  />
-  
-  <motion.div 
-    className="absolute top-10 right-10 w-72 h-72 border-[32px] border-[#c9ab81] rounded-full"
-    animate={{
-      y: [0, 30, 0],
-      x: [0, -20, 0],
-    }}
-    transition={{
-      duration: 9,
-      repeat: Infinity,
-      ease: "easeInOut",
-      delay: 0.3,
-    }}
-  />
-  
-  <motion.div 
-    className="absolute bottom-32 right-32 w-96 h-96 border-[40px] border-[#c9ab81] rounded-full"
-    animate={{
-      y: [0, -25, 0],
-      x: [0, 20, 0],
-    }}
-    transition={{
-      duration: 10,
-      repeat: Infinity,
-      ease: "easeInOut",
-      delay: 1.5,
-    }}
-  />
-</div>
+      {/* Background Pattern - Optimized circles (reduced from 5 to 2) */}
+      <div className="absolute inset-0 opacity-[0.03] pointer-events-none">
+        <motion.div 
+          className="absolute top-20 left-10 w-96 h-96 border-[40px] border-[#c9ab81] rounded-full"
+          animate={{
+            y: [0, -30, 0],
+            x: [0, 20, 0],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+        
+        <motion.div 
+          className="absolute bottom-32 right-32 w-96 h-96 border-[40px] border-[#c9ab81] rounded-full"
+          animate={{
+            y: [0, -25, 0],
+            x: [0, 20, 0],
+          }}
+          transition={{
+            duration: 10,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 1.5,
+          }}
+        />
+      </div>
 
       {/* Decorative Image - Top Right */}
       <motion.div
         initial={{ opacity: 0, x: 50 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
         className="absolute top-32 right-20 w-64 h-64 z-10 hidden lg:block"
       >
         <img
@@ -165,6 +124,7 @@ const MenuSection = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
             className="text-[#c9ab81] text-xs tracking-[0.4em] uppercase mb-6 font-medium"
           >
             Special Selection
@@ -175,6 +135,7 @@ const MenuSection = () => {
             initial={{ opacity: 0, scale: 0.8 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.4 }}
             className="flex items-center justify-center gap-3 mb-10"
           >
             <div className="w-12 h-[1px] bg-[#c9ab81]"></div>
@@ -189,7 +150,7 @@ const MenuSection = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
+            transition={{ delay: 0.1, duration: 0.5 }}
             className="font-['Forum'] text-6xl md:text-7xl text-white"
           >
             Delicious Menu
@@ -219,7 +180,7 @@ const MenuSection = () => {
         className="fixed bottom-8 right-8 w-14 h-14 bg-[#c9ab81] rounded-full flex items-center justify-center text-black hover:bg-[#d4bc91] transition-colors shadow-lg z-50"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
+        viewport={{ once: true, amount: 0.1 }}
         whileHover={{ y: -5 }}
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       >
@@ -231,14 +192,14 @@ const MenuSection = () => {
   );
 };
 
-// Menu Item Component
+// Menu Item Component - Optimized
 const MenuItem = ({ item, index }) => {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ delay: index * 0.05, duration: 0.4 }}
       className="flex gap-6 group"
     >
       {/* Image with rounded container */}
@@ -248,6 +209,7 @@ const MenuItem = ({ item, index }) => {
             src={item.image}
             alt={item.name}
             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+            loading="lazy"
           />
         </div>
         

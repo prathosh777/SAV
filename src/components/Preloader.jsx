@@ -8,34 +8,91 @@ const Preloader = ({ isLoading }) => {
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.8 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0c0c0c]"
+          transition={{ duration: 0.8, ease: "easeInOut" }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0a0a0a]"
         >
-          <div className="text-center">
-            <motion.div
-              className="w-16 h-16 border-4 border-[#c9ab81] border-t-transparent rounded-full mx-auto mb-4"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-            />
-            <motion.p
-              className="text-4xl    text-[#c9ab81] tracking-[0.4em]"
-              animate={{
-                backgroundImage: [
-                  "linear-gradient(90deg, transparent 0%, transparent 16.66%, #c9ab81 33.33%, #c9ab81 50%, transparent 66.66%, transparent 75%)",
-                  "linear-gradient(90deg, transparent 33.33%, transparent 50%, #c9ab81 66.66%, #c9ab81 83.33%, transparent 100%, transparent 116.66%)",
-                ],
-                backgroundPosition: ["0% 0%", "200% 0%"],
-              }}
-              transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-              style={{
-                backgroundClip: "text",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
-            >
-              SAV
-            </motion.p>
+          <div className="absolute inset-0 opacity-5">
+            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+              <pattern id="dots" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="1" fill="#c9ab81"/>
+              </pattern>
+              <rect width="100%" height="100%" fill="url(#dots)" />
+            </svg>
           </div>
+
+          <div className="text-center relative z-10">
+            <div className="relative w-32 h-32 mx-auto mb-8">
+              <motion.div
+                className="absolute inset-0 border-2 border-[#c9ab81] rounded-full"
+                style={{
+                  borderTopColor: 'transparent',
+                  borderRightColor: 'transparent',
+                }}
+                animate={{ rotate: 360 }}
+                transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
+              />
+              
+              <motion.div
+                className="absolute inset-3 border-2 border-[#c9ab81]/40 rounded-full"
+                style={{
+                  borderBottomColor: 'transparent',
+                  borderLeftColor: 'transparent',
+                }}
+                animate={{ rotate: -360 }}
+                transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+              />
+
+              <motion.div
+                className="absolute inset-0 flex items-center justify-center"
+                animate={{ 
+                  scale: [1, 1.1, 1],
+                  rotate: [0, 180, 360]
+                }}
+                transition={{ 
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              >
+                <div className="w-6 h-6 border-2 border-[#c9ab81] rotate-45" />
+              </motion.div>
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+            >
+              <h1 className="font-['Forum'] z-50 text-4xl md:text-5xl text-[#c9ab81] mb-2">
+                SRI ANNA VENKATESHWARA
+              </h1>
+              <p className="text-white text-xs tracking-[0.4em] uppercase mb-6">90
+                Cloud Kitchen
+              </p>
+
+              <div className="flex items-center justify-center gap-2 mb-6">
+                <div className="w-2 h-2 border border-[#c9ab81] rotate-45"></div>
+                <div className="w-2 h-2 border border-[#c9ab81] rotate-45"></div>
+                <div className="w-2 h-2 border border-[#c9ab81] rotate-45"></div>
+              </div>
+
+              <motion.p
+                className="text-[#9e9e9e] text-sm tracking-[0.3em] uppercase"
+                animate={{ 
+                  opacity: [0.5, 1, 0.5]
+                }}
+                transition={{ 
+                  duration: 1.5,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              >
+                Loading ...
+              </motion.p>
+            </motion.div>
+          </div>
+
+        
         </motion.div>
       )}
     </AnimatePresence>
